@@ -1,0 +1,14 @@
+{
+  "complaint_id": "CMP-2026-00167",
+  "customer_id": "100350",
+  "approval": {
+    "status": "rejected",
+    "reason": "Customer not eligible for credit"
+  },
+  "audit": {
+    "timestamp": "2026-01-24T11:03:18.183398",
+    "agent_id": "CTA-01",
+    "agent_name": "Credit Trigger Agent - Rejection Test"
+  },
+  "validation_status": "fail"
+}

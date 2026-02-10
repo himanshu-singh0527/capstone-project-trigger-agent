@@ -1,0 +1,25 @@
+{
+  "complaint_id": "CMP-2026-00001",
+  "customer_id": "100034",
+  "approval": {
+    "status": "approved",
+    "amount": 2299.5,
+    "currency": "INR",
+    "credit_doc": "CR-2026-01-24-104819",
+    "conditions": [
+      "single_use",
+      "visible_in_next_statement",
+      "expires_in_90_days"
+    ]
+  },
+  "customer_details": {
+    "name": "Acme Retail Pvt Ltd",
+    "email": "anita.rao@acmeretail.example"
+  },
+  "audit": {
+    "timestamp": "2026-01-24T10:48:19.853159",
+    "agent_id": "CTA-01",
+    "agent_name": "Credit Trigger Agent"
+  },
+  "validation_status": "pass"
+}

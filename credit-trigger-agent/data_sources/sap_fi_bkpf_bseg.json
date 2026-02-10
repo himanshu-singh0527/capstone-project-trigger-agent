@@ -1,0 +1,16 @@
+{
+  "policy": "Any credit <3000INR can be auto-credited to customer",
+  "data": {
+    "BKPF": {
+      "BELNR": "CR-2025-00221",
+      "BUDAT": "2025-11-28",
+      "WAERS": "INR"
+    },
+    "BSEG": {
+      "KUNNR": "100034",
+      "WRBTR": 2299.5,
+      "WAERS": "INR",
+      "SGTXT": "Goodwill credit for delivery delay"
+    }
+  }
+}

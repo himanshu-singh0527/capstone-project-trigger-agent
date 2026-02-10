@@ -1,0 +1,99 @@
+<pptx>
+<slide>
+  <title>Credit Trigger Agent</title>
+  <content>
+    <p>Automating Goodwill Credits and Refunds</p>
+    <p>Presented by: [Your Name]</p>
+    <p>Date: January 12, 2026</p>
+  </content>
+</slide>
+<slide>
+  <title>Problem Statement</title>
+  <content>
+    <p>Manual processes for issuing credits and refunds are:</p>
+    <ul>
+      <li>Time-consuming</li>
+      <li>Error-prone</li>
+      <li>Non-compliant with policies</li>
+    </ul>
+    <p>Impact:</p>
+    <ul>
+      <li>Delays in resolution</li>
+      <li>Customer dissatisfaction</li>
+      <li>Increased operational costs</li>
+    </ul>
+  </content>
+</slide>
+<slide>
+  <title>Solution: Credit Trigger Agent</title>
+  <content>
+    <p>An intelligent agent that:</p>
+    <ul>
+      <li>Automates credit/refund workflows</li>
+      <li>Ensures compliance with policies</li>
+      <li>Generates confirmation receipts</li>
+    </ul>
+  </content>
+</slide>
+<slide>
+  <title>Solution Architecture</title>
+  <content>
+    <img src="architecture_diagram.png" alt="Solution Architecture Diagram" />
+    <p>Key Components:</p>
+    <ul>
+      <li>Resolution Plan Validator</li>
+      <li>Credit Eligibility Checker</li>
+      <li>Credit Initiator</li>
+      <li>Audit Logger</li>
+    </ul>
+  </content>
+</slide>
+<slide>
+  <title>Code Snippet</title>
+  <content>
+    <pre>
+class CreditTriggerAgent(autogen.Agent):
+    def process_resolution_plan(self, resolution_plan, customer_account):
+        if not self.validate_resolution_plan(resolution_plan):
+            raise ValueError("Validation failed.")
+        if not self.is_credit_eligible(resolution_plan, customer_account):
+            return {"status": "rejected"}
+        return self.initiate_credit(resolution_plan, customer_account)
+    </pre>
+  </content>
+</slide>
+<slide>
+  <title>Sample Input and Output</title>
+  <content>
+    <p>Input:</p>
+    <pre>{
+  "credit_amount": 100,
+  "reason": "Goodwill gesture for delayed delivery."
+}</pre>
+    <p>Output:</p>
+    <pre>{
+  "status": "approved",
+  "amount": 100,
+  "receipt": "Credit of $100 has been approved."
+}</pre>
+  </content>
+</slide>
+<slide>
+  <title>Benefits</title>
+  <content>
+    <ul>
+      <li>Faster resolution of customer complaints</li>
+      <li>Improved customer satisfaction</li>
+      <li>Reduced manual effort</li>
+      <li>Enhanced compliance and transparency</li>
+    </ul>
+  </content>
+</slide>
+<slide>
+  <title>Q&A</title>
+  <content>
+    <p>Questions?</p>
+    <p>Thank you for your attention!</p>
+  </content>
+</slide>
+</pptx>

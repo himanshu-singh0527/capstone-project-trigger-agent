@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Trigger Agent - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Credit Trigger Agent</h1>
+            <p class="subtitle">Automated Credit & Refund Processing System</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sample Input/Output Documentation -->
+            <section class="card sample-docs">
+                <h2>📚 Sample Input & Output</h2>
+                <p class="section-description">View sample data structures for customer accounts, resolution plans, and credit confirmations</p>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="sample-input-customer">Customer Account</button>
+                    <button class="tab-btn" data-tab="sample-input-resolution">Resolution Plan</button>
+                    <button class="tab-btn" data-tab="sample-output">Credit Confirmation</button>
+                </div>
+
+                <div class="tab-content active" id="sample-input-customer">
+                    <h3>Customer Account Input</h3>
+                    <pre class="code-block">{
+  "KNA1": {
+    "KUNNR": "100034",
+    "NAME1": "Acme Retail Pvt Ltd",
+    "STRAS": "12 MG Road",
+    "ORT01": "Bengaluru",
+    "REGIO": "KA",
+    "PSTLZ": "560001",
+    "LAND1": "IN",
+    "TELF1": "+91-80-5555-1100",
+    "SMTP_ADDR": "anita.rao@acmeretail.example"
+  },
+  "KNVV": {
+    "VKORG": "1000",
+    "VTWEG": "10",
+    "SPART": "01",
+    "WAERS": "INR",
+    "KDGRP": "RETL",
+    "ZTERM": "N30"
+  }
+}</pre>
+                    <p class="field-description"><strong>KNA1:</strong> Customer master data (ID, name, address, contact)</p>
+                    <p class="field-description"><strong>KNVV:</strong> Customer sales data (organization, currency, payment terms)</p>
+                </div>
+
+                <div class="tab-content" id="sample-input-resolution">
+                    <h3>Resolution Plan Input</h3>
+                    <pre class="code-block">{
+  "complaint_id": "CMP-2026-00001",
+  "customer_id": "100034",
+  "category": "Delivery Delay",
+  "actions": [
+    {
+      "type": "Expedite",
+      "details": {
+        "new_eta": "2026-01-30",
+        "carrier": "BlueDart"
+      }
+    },
+    {
+      "type": "GoodwillCredit",
+      "details": {
+        "percent": 5,
+        "apply_to": "item_total",
+        "estimated_amount": 2299.5
+      }
+    }
+  ],
+  "cost_estimate": {
+    "currency": "INR",
+    "amount": 2299.5
+  },
+  "policy_compliance": true,
+  "validation_status": "pass",
+  "timestamp": "2026-01-24T10:19:06",
+  "agent_id": "RPA-01"
+}</pre>
+                    <p class="field-description"><strong>actions:</strong> Array of resolution actions (Expedite, GoodwillCredit)</p>
+                    <p class="field-description"><strong>policy_compliance:</strong> Must be true for approval</p>
+                </div>
+
+                <div class="tab-content" id="sample-output">
+                    <h3>Credit Confirmation Output</h3>
+                    <pre class="code-block">{
+  "complaint_id": "CMP-2026-00001",
+  "customer_id": "100034",
+  "approval": {
+    "status": "approved",
+    "amount": 2299.5,
+    "currency": "INR",
+    "credit_doc": "CR-2026-01-24-101906",
+    "conditions": [
+      "single_use",
+      "visible_in_next_statement",
+      "expires_in_90_days"
+    ]
+  },
+  "customer_details": {
+    "name": "Acme Retail Pvt Ltd",
+    "email": "anita.rao@acmeretail.example"
+  },
+  "audit": {
+    "timestamp": "2026-01-24T10:19:06.331786",
+    "agent_id": "CTA-01",
+    "agent_name": "Credit Trigger Agent"
+  },
+  "validation_status": "pass"
+}</pre>
+                    <p class="field-description"><strong>credit_doc:</strong> Generated credit document number</p>
+                    <p class="field-description"><strong>conditions:</strong> Terms and conditions for credit usage</p>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="card">
+                <h2>Process Credit Request</h2>
+                
+                <div class="button-group">
+                    <button id="loadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+                    <button id="clearBtn" class="btn btn-outline">Clear Form</button>
+                </div>
+
+                <form id="creditForm">
+                    <div class="form-section">
+                        <h3>Customer Account Information</h3>
+                        <div class="form-group">
+                            <label for="customerAccount">Customer Account (JSON)</label>
+                            <textarea 
+                                id="customerAccount" 
+                                rows="10" 
+                                placeholder='{"KNA1": {"KUNNR": "100034", "NAME1": "Customer Name", ...}}'
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Resolution Plan</h3>
+                        <div class="form-group">
+                            <label for="resolutionPlan">Resolution Plan (JSON)</label>
+                            <textarea 
+                                id="resolutionPlan" 
+                                rows="10" 
+                                placeholder='{"complaint_id": "CMP-2025-00089", "actions": [...], ...}'
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Process Credit Request
+                    </button>
+                </form>
+            </section>
+
+            <!-- Result Section -->
+            <section class="card" id="resultSection" style="display: none;">
+                <h2>Credit Confirmation</h2>
+                <div id="resultContent"></div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Processing History</h2>
+                    <button id="refreshHistoryBtn" class="btn btn-small">🔄 Refresh</button>
+                </div>
+                <div id="historyContent">
+                    <p class="loading">Loading history...</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Credit Trigger Agent &copy; 2026 | Automated Resolution System</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing request...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
